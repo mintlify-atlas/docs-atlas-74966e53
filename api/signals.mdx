@@ -1,0 +1,281 @@
+---
+title: Signals API
+description: Reactive state management with signals, computed values, and effects
+---
+
+Helios uses a signals-based reactive system for state management.
+
+## signal()
+
+Creates a reactive signal.
+
+```typescript
+const count = signal(initialValue);
+```
+
+<ParamField path="initialValue" type="T" required>
+  Initial value of the signal
+</ParamField>
+
+<ResponseField name="signal" type="Signal<T>">
+  A signal object with:
+  - `value`: Current value (read/write)
+  - `peek()`: Read value without subscribing
+  - `subscribe()`: Subscribe to changes
+</ResponseField>
+
+### Example
+
+```typescript
+import { signal } from '@heliosvideo/core';
+
+const count = signal(0);
+
+// Read value (creates dependency if in effect/computed)
+console.log(count.value); // 0
+
+// Update value
+count.value = 1;
+
+// Read without creating dependency
+const current = count.peek(); // 1
+
+// Subscribe to changes
+const unsubscribe = count.subscribe((value) => {
+  console.log('Count changed:', value);
+});
+
+// Cleanup
+unsubscribe();
+```
+
+## computed()
+
+Creates a computed value that automatically updates when dependencies change.
+
+```typescript
+const derived = computed(fn);
+```
+
+<ParamField path="fn" type="() => T" required>
+  Function that computes the value (can access other signals)
+</ParamField>
+
+<ResponseField name="computed" type="ReadonlySignal<T>">
+  A readonly signal that recomputes when dependencies change
+</ResponseField>
+
+### Example
+
+```typescript
+import { signal, computed } from '@heliosvideo/core';
+
+const firstName = signal('John');
+const lastName = signal('Doe');
+
+const fullName = computed(() => {
+  return `${firstName.value} ${lastName.value}`;
+});
+
+console.log(fullName.value); // "John Doe"
+
+firstName.value = 'Jane';
+console.log(fullName.value); // "Jane Doe"
+```
+
+## effect()
+
+Creates a side effect that runs when dependencies change.
+
+```typescript
+const dispose = effect(fn);
+```
+
+<ParamField path="fn" type="() => void" required>
+  Function to run when dependencies change
+</ParamField>
+
+<ResponseField name="dispose" type="() => void">
+  Function to stop the effect and clean up
+</ResponseField>
+
+### Example
+
+```typescript
+import { signal, effect } from '@heliosvideo/core';
+
+const count = signal(0);
+const message = signal('');
+
+const dispose = effect(() => {
+  // This runs immediately and whenever count changes
+  message.value = `Count is ${count.value}`;
+  console.log(message.value);
+});
+
+count.value = 1; // Logs: "Count is 1"
+count.value = 2; // Logs: "Count is 2"
+
+// Stop the effect
+dispose();
+
+count.value = 3; // No log (effect is disposed)
+```
+
+## untracked()
+
+Reads signals without creating dependencies.
+
+```typescript
+const value = untracked(fn);
+```
+
+<ParamField path="fn" type="() => T" required>
+  Function to run without tracking dependencies
+</ParamField>
+
+<ResponseField name="value" type="T">
+  Return value of the function
+</ResponseField>
+
+### Example
+
+```typescript
+import { signal, computed, untracked } from '@heliosvideo/core';
+
+const a = signal(1);
+const b = signal(2);
+
+const sum = computed(() => {
+  // This computed only depends on 'a'
+  const aValue = a.value;
+  
+  // Read 'b' without creating dependency
+  const bValue = untracked(() => b.value);
+  
+  return aValue + bValue;
+});
+
+console.log(sum.value); // 3
+
+a.value = 10;
+console.log(sum.value); // 12 (recomputed)
+
+b.value = 20;
+console.log(sum.value); // 12 (NOT recomputed, no dependency on b)
+```
+
+## Signal
+
+Interface for a writable signal.
+
+```typescript
+interface Signal<T> {
+  value: T;
+  peek(): T;
+  subscribe(fn: (value: T) => void): () => void;
+}
+```
+
+### value
+
+Gets or sets the current value. Reading creates a dependency in effects/computed.
+
+```typescript
+const current = signal.value; // Read
+signal.value = newValue;      // Write
+```
+
+### peek()
+
+Reads the current value without creating a dependency.
+
+```typescript
+const current = signal.peek();
+```
+
+### subscribe()
+
+Subscribes to value changes.
+
+```typescript
+const unsubscribe = signal.subscribe((value) => {
+  console.log('Changed:', value);
+});
+
+// Later...
+unsubscribe();
+```
+
+## ReadonlySignal
+
+Interface for a readonly signal (like computed values).
+
+```typescript
+interface ReadonlySignal<T> {
+  readonly value: T;
+  peek(): T;
+  subscribe(fn: (value: T) => void): () => void;
+}
+```
+
+## Complete example
+
+```typescript
+import { signal, computed, effect, untracked } from '@heliosvideo/core';
+
+// State
+const frame = signal(0);
+const fps = signal(30);
+const playing = signal(false);
+
+// Derived state
+const time = computed(() => frame.value / fps.value);
+
+const formattedTime = computed(() => {
+  const t = time.value;
+  const minutes = Math.floor(t / 60);
+  const seconds = Math.floor(t % 60);
+  return `${minutes}:${seconds.toString().padStart(2, '0')}`;
+});
+
+// Side effects
+const disposeLogger = effect(() => {
+  if (playing.value) {
+    console.log(`Playing at frame ${frame.value} (${formattedTime.value})`);
+  }
+});
+
+// Animation loop
+let animationId: number;
+
+const disposePlayer = effect(() => {
+  if (playing.value) {
+    const tick = () => {
+      frame.value += 1;
+      animationId = requestAnimationFrame(tick);
+    };
+    animationId = requestAnimationFrame(tick);
+  } else {
+    cancelAnimationFrame(animationId);
+  }
+});
+
+// Start playback
+playing.value = true;
+
+// Stop after 3 seconds
+setTimeout(() => {
+  playing.value = false;
+  disposeLogger();
+  disposePlayer();
+}, 3000);
+```
+
+## Hot vs cold computed
+
+Computed values are:
+- **Hot**: When they have active subscribers (actively listening to dependencies)
+- **Cold**: When they have no subscribers (dependencies tracked but not subscribed)
+
+This optimization reduces memory usage and unnecessary computations for unused computed values.
