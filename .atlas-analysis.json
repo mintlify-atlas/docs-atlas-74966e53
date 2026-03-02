@@ -1,0 +1,221 @@
+{
+  "projectType": "framework",
+  "projectName": "Helios",
+  "projectDescription": "Programmatic video creation framework using native web standards and browser animations",
+  "theme": "aspen",
+  "primaryColor": "#F59E0B",
+  "lightColor": "#FCD34D",
+  "darkColor": "#D97706",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/architecture",
+              "concepts/compositions",
+              "concepts/timeline-control",
+              "concepts/animations",
+              "concepts/drivers"
+            ]
+          },
+          {
+            "group": "Framework Guides",
+            "pages": [
+              "frameworks/react",
+              "frameworks/vue",
+              "frameworks/svelte",
+              "frameworks/solid",
+              "frameworks/vanilla"
+            ]
+          },
+          {
+            "group": "Features",
+            "pages": [
+              "features/animation-helpers",
+              "features/sequencing",
+              "features/transitions",
+              "features/audio",
+              "features/captions"
+            ]
+          },
+          {
+            "group": "Rendering",
+            "pages": [
+              "rendering/local-rendering",
+              "rendering/distributed-rendering",
+              "rendering/client-export",
+              "rendering/output-formats"
+            ]
+          },
+          {
+            "group": "Tools",
+            "pages": [
+              "tools/studio",
+              "tools/player",
+              "tools/cli"
+            ]
+          },
+          {
+            "group": "Component Registry",
+            "pages": [
+              "components/overview",
+              "components/using-components",
+              "components/creating-components"
+            ]
+          },
+          {
+            "group": "Advanced",
+            "pages": [
+              "advanced/custom-drivers",
+              "advanced/canvas-webgl",
+              "advanced/performance",
+              "advanced/debugging"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Core",
+            "pages": [
+              "api/helios",
+              "api/animation",
+              "api/sequencing",
+              "api/transitions",
+              "api/easing",
+              "api/signals",
+              "api/captions",
+              "api/markers",
+              "api/audio-tracks"
+            ]
+          },
+          {
+            "group": "Renderer",
+            "pages": [
+              "api/renderer",
+              "api/render-orchestrator",
+              "api/render-options"
+            ]
+          },
+          {
+            "group": "Player",
+            "pages": [
+              "api/player-element",
+              "api/player-controllers",
+              "api/player-exporter"
+            ]
+          },
+          {
+            "group": "CLI",
+            "pages": [
+              "api/cli-commands",
+              "api/cli-init",
+              "api/cli-render",
+              "api/cli-studio",
+              "api/cli-components"
+            ]
+          },
+          {
+            "group": "Types",
+            "pages": [
+              "api/types/helios-config",
+              "api/types/helios-state",
+              "api/types/render-options",
+              "api/types/driver-interfaces"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Examples",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "examples/basic-animation",
+              "examples/canvas-animation",
+              "examples/css-animations"
+            ]
+          },
+          {
+            "group": "Frameworks",
+            "pages": [
+              "examples/react-example",
+              "examples/vue-example",
+              "examples/svelte-example"
+            ]
+          },
+          {
+            "group": "Animation Libraries",
+            "pages": [
+              "examples/gsap",
+              "examples/framer-motion",
+              "examples/lottie"
+            ]
+          },
+          {
+            "group": "Canvas & WebGL",
+            "pages": [
+              "examples/threejs",
+              "examples/pixijs",
+              "examples/p5js"
+            ]
+          },
+          {
+            "group": "Advanced",
+            "pages": [
+              "examples/audio-visualization",
+              "examples/data-visualization",
+              "examples/procedural-generation",
+              "examples/distributed-rendering"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Native browser animation support (CSS, WAAPI)",
+    "Framework-agnostic (React, Vue, Svelte, Solid, vanilla JS)",
+    "Distributed rendering with local and cloud orchestration",
+    "Helios Studio IDE for visual composition development",
+    "Component registry (Shadcn-style) for reusable video components",
+    "Client-side export with WebCodecs API",
+    "Timeline control with frame-accurate seeking",
+    "Canvas and WebGL rendering paths for high performance",
+    "Audio tracks and caption support",
+    "Animation helpers (interpolate, spring, sequence, transitions)",
+    "CLI tools for rendering, previewing, and deployment",
+    "Free commercial use (Elastic License 2.0)"
+  ],
+  "publicApiSurface": [
+    "Helios class (core engine)",
+    "Animation helpers: interpolate(), spring(), easing functions",
+    "Sequencing: sequence(), timeline control",
+    "Transitions: transition(), crossfade()",
+    "Drivers: TimeDriver, DomDriver, NoopDriver",
+    "Renderer class for video output",
+    "RenderOrchestrator for distributed rendering",
+    "<helios-player> Web Component",
+    "CLI commands: init, render, studio, add, build, preview, deploy",
+    "Captions API: parseSrt(), findActiveCues()",
+    "Audio tracks API: AudioTrackState, AudioTrackMetadata",
+    "Schema validation: validateProps(), validateSchema()",
+    "Signals: signal(), computed(), effect()",
+    "Color utilities, timecode utilities, markers API",
+    "Client export: WebCodecs-based browser export"
+  ]
+}
