@@ -111,7 +111,14 @@
               "api/signals",
               "api/captions",
               "api/markers",
-              "api/audio-tracks"
+              "api/audio-tracks",
+              "api/errors",
+              "api/random",
+              "api/color",
+              "api/timecode",
+              "api/schema",
+              "api/ai",
+              "api/render-session"
             ]
           },
           {
